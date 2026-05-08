@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.parasoft.parabank.grpc";
+option java_outer_classname = "LoanServiceProto";
+
+package loanservice;
+
+import "google/protobuf/timestamp.proto";
+
+// Loan request message
+message LoanRequest {
+  google.protobuf.Timestamp request_date = 1;
+  int32 customer_id = 2;
+  string available_funds = 3;  // Using string to preserve BigDecimal precision
+  string loan_amount = 4;      // Using string to preserve BigDecimal precision
+  string down_payment = 5;     // Using string to preserve BigDecimal precision
+}
+
+// Loan response message
+message LoanResponse {
+  google.protobuf.Timestamp response_date = 1;
+  string loan_provider_name = 2;
+  bool approved = 3;
+  string message = 4;
+  int32 account_id = 5;
+}
+
+// Loan processing service
+service LoanService {
+  // Request a loan
+  rpc RequestLoan (LoanRequest) returns (LoanResponse);
+}

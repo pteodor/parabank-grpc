@@ -17,6 +17,9 @@ public class AdminForm {
     private BigDecimal initialBalance;
     private BigDecimal minimumBalance;
     private String loanProvider;
+    private String loanProviderType;
+    private String grpcHost;
+    private String grpcPort;
     private String loanProcessor;
     private Integer loanProcessorThreshold;
     private String accessMode;
@@ -47,6 +50,18 @@ public class AdminForm {
         return loanProvider;
     }
 
+    public String getLoanProviderType() {
+        return loanProviderType;
+    }
+
+    public String getGrpcHost() {
+        return grpcHost;
+    }
+
+    public String getGrpcPort() {
+        return grpcPort;
+    }
+
     public BigDecimal getMinimumBalance() {
         return minimumBalance;
     }
@@ -60,6 +75,9 @@ public class AdminForm {
             put(AdminParameters.INITIAL_BALANCE, initialBalance.toString());
             put(AdminParameters.MINIMUM_BALANCE, minimumBalance.toString());
             put(AdminParameters.LOAN_PROVIDER, loanProvider);
+            put(AdminParameters.LOAN_PROVIDER_TYPE, loanProviderType != null ? loanProviderType : "ws");
+            put(AdminParameters.GRPC_HOST, grpcHost != null ? grpcHost : "localhost");
+            put(AdminParameters.GRPC_PORT, grpcPort != null ? grpcPort : "50051");
             put(AdminParameters.LOAN_PROCESSOR, loanProcessor);
             put(AdminParameters.LOAN_PROCESSOR_THRESHOLD, loanProcessorThreshold.toString());
         }};
@@ -97,6 +115,18 @@ public class AdminForm {
         this.loanProvider = loanProvider;
     }
 
+    public void setLoanProviderType(final String loanProviderType) {
+        this.loanProviderType = loanProviderType;
+    }
+
+    public void setGrpcHost(final String grpcHost) {
+        this.grpcHost = grpcHost;
+    }
+
+    public void setGrpcPort(final String grpcPort) {
+        this.grpcPort = grpcPort;
+    }
+
     public void setMinimumBalance(final BigDecimal minimumBalance) {
         this.minimumBalance = minimumBalance;
     }
@@ -111,6 +141,22 @@ public class AdminForm {
         varString = parameters.get(AdminParameters.MINIMUM_BALANCE);
         minimumBalance = new BigDecimal(varString == null || varString.isEmpty() ? "100.00" : varString);
         loanProvider = parameters.get(AdminParameters.LOAN_PROVIDER);
+        loanProviderType = parameters.get(AdminParameters.LOAN_PROVIDER_TYPE);
+        if (loanProviderType == null || loanProviderType.isEmpty()) {
+            loanProviderType = "ws"; // Default to SOAP
+        }
+        // Sync loanProvider with loanProviderType if not explicitly set or if it's ws/grpc
+        if (loanProvider == null || loanProvider.isEmpty() || "ws".equals(loanProvider) || "grpc".equals(loanProvider)) {
+            loanProvider = loanProviderType;
+        }
+        grpcHost = parameters.get(AdminParameters.GRPC_HOST);
+        if (grpcHost == null || grpcHost.isEmpty()) {
+            grpcHost = "localhost";
+        }
+        grpcPort = parameters.get(AdminParameters.GRPC_PORT);
+        if (grpcPort == null || grpcPort.isEmpty()) {
+            grpcPort = "50051";
+        }
         loanProcessor = parameters.get(AdminParameters.LOAN_PROCESSOR);
         varString=parameters.get(AdminParameters.LOAN_PROCESSOR_THRESHOLD);
         loanProcessorThreshold = Integer.parseInt(varString == null || varString.isEmpty() ? "20" : varString);

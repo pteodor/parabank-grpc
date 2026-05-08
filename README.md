@@ -8,6 +8,17 @@ NOTE: if using the coverage agent when running the functional/manual tests (see 
 
 * ParaBank uses a built-in HyperSQL database. You must shut down all running instances of **ParaBank** and *HyperSQL* for the build to succeed. Otherwise several tests may fail, since there are a number of ports that are shared between the test instances and the real thing. See [changing default ports](#changing-default-ports).
 
+# gRPC / protobuf
+
+In order to use gRPC for Loan Service:
+1. Run gRPC server run-grpc-server.bat / run-grpc-server.sh script. By default it will start up on port 50051.
+2. Run Tomcat with parabank.war deployed.
+3. In the Admin view change LoanProcessor Service Provider Type from SOAP to gRPC.
+
+If you want to use SOAVirt with Protobuf Message Format Extension, you will need to rebuild its jar with appropriate .proto files. They are located in src/main/proto directory.
+
+For more details check GRPC_SETUP.md file.
+
 ## Apache Tomcat notes
 * Java `17` is recommended. Oracle JDK or Zulu OpenJDK is preferred.
 

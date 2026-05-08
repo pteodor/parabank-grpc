@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample XML instances for Loan Service messages -->
+
+<!-- Example Loan Request -->
+<LoanRequest xmlns="http://parabank.parasoft.com/loanservice">
+    <request_date>2026-05-07T10:30:00Z</request_date>
+    <customer_id>12345</customer_id>
+    <available_funds>50000.00</available_funds>
+    <loan_amount>25000.00</loan_amount>
+    <down_payment>5000.00</down_payment>
+</LoanRequest>
+
+<!-- Example Loan Response (Approved) -->
+<LoanResponse xmlns="http://parabank.parasoft.com/loanservice">
+    <response_date>2026-05-07T10:30:01Z</response_date>
+    <loan_provider_name>gRPC Loan Service</loan_provider_name>
+    <approved>true</approved>
+    <account_id>67890</account_id>
+</LoanResponse>
+
+<!-- Example Loan Response (Denied) -->
+<LoanResponse xmlns="http://parabank.parasoft.com/loanservice">
+    <response_date>2026-05-07T10:30:01Z</response_date>
+    <loan_provider_name>gRPC Loan Service</loan_provider_name>
+    <approved>false</approved>
+    <message>error.insufficient.funds</message>
+</LoanResponse>
+
+<!-- Example Request/Response Wrapper (for SOAP-like tools) -->
+<RequestLoan xmlns="http://parabank.parasoft.com/loanservice">
+    <request>
+        <request_date>2026-05-07T10:30:00Z</request_date>
+        <customer_id>12345</customer_id>
+        <available_funds>50000.00</available_funds>
+        <loan_amount>25000.00</loan_amount>
+        <down_payment>5000.00</down_payment>
+    </request>
+</RequestLoan>
+
+<RequestLoanResponse xmlns="http://parabank.parasoft.com/loanservice">
+    <response>
+        <response_date>2026-05-07T10:30:01Z</response_date>
+        <loan_provider_name>gRPC Loan Service</loan_provider_name>
+        <approved>true</approved>
+        <account_id>67890</account_id>
+    </response>
+</RequestLoanResponse>

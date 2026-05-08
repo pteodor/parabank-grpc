@@ -111,6 +111,9 @@
 				<entry key="local">
 					<ref bean="localLoanProvider" />
 				</entry>
+				<entry key="grpc">
+					<ref bean="grpcLoanProvider" />
+				</entry>
 			</map>
 		</property>
 		<property name="parameter" value="loanProvider" />
@@ -132,6 +135,10 @@
 	<bean id="localLoanProvider" class="com.parasoft.parabank.messaging.LocalLoanProvider">
 		<property name="loanProcessor" ref="loanProcessor" />
 		<property name="loanProviderName" value="ParaBank" />
+	</bean>
+
+	<bean id="grpcLoanProvider" class="com.parasoft.parabank.domain.logic.impl.GrpcLoanProviderAdapter" destroy-method="destroy">
+		<property name="adminManager" ref="adminManager" />
 	</bean>
 
 	<bean id="loanProcessor" class="com.parasoft.parabank.domain.logic.impl.ConfigurableLoanProvider">

@@ -133,17 +133,75 @@
 			<td colspan="2"><b><fmt:message key="loan.processor.service" /></b>
 				[ <a href="<c:url value="services/LoanProcessor?wsdl"/>">WSDL</a> ]</td>
 		</tr>
+	</table>
+	
+	<!-- Hidden field to sync loanProvider with loanProviderType -->
+	<form:hidden path="loanProvider" id="loanProviderField" />
+	
+	<table class="form2">
 		<tr>
+			<td align="right" width="30%"><b><fmt:message key="loan.provider.type" />:</b></td>
+			<td width="70%">
+				<form:radiobutton cssClass="input" path="loanProviderType" value="ws" onclick="toggleGrpcFields(); updateLoanProvider();" /> SOAP &nbsp;&nbsp;
+				<form:radiobutton cssClass="input" path="loanProviderType" value="grpc" onclick="toggleGrpcFields(); updateLoanProvider();" /> gRPC
+			</td>
+		</tr>
+		<tr id="soapEndpointRow">
 			<td align="right" width="30%"><b><fmt:message
 						key="web.service.endpoint" />:</b></td>
 			<td width="70%"><form:input cssClass="inputLarge"
 					path="endpoint" /></td>
 		</tr>
-		<tr>
+		<tr id="soapEndpointDescRow">
 			<td>&nbsp;</td>
 			<td colspan="2"><fmt:message key="default.description" /></td>
 		</tr>
+		<tr id="grpcHostRow" style="display: none;">
+			<td align="right" width="30%"><b><fmt:message
+						key="grpc.host" />:</b></td>
+			<td width="70%"><form:input cssClass="inputLarge"
+					path="grpcHost" /></td>
+		</tr>
+		<tr id="grpcPortRow" style="display: none;">
+			<td align="right" width="30%"><b><fmt:message
+						key="grpc.port" />:</b></td>
+			<td width="70%"><form:input cssClass="inputLarge"
+					path="grpcPort" /></td>
+		</tr>
 	</table>
+	
+	<script type="text/javascript">
+		function updateLoanProvider() {
+			var loanProviderType = document.querySelector('input[name="loanProviderType"]:checked').value;
+			document.getElementById('loanProviderField').value = loanProviderType;
+		}
+		
+		function toggleGrpcFields() {
+			var loanProviderType = document.querySelector('input[name="loanProviderType"]:checked').value;
+			var soapEndpointRow = document.getElementById('soapEndpointRow');
+			var soapEndpointDescRow = document.getElementById('soapEndpointDescRow');
+			var grpcHostRow = document.getElementById('grpcHostRow');
+			var grpcPortRow = document.getElementById('grpcPortRow');
+			
+			if (loanProviderType === 'grpc') {
+				soapEndpointRow.style.display = 'none';
+				soapEndpointDescRow.style.display = 'none';
+				grpcHostRow.style.display = '';
+				grpcPortRow.style.display = '';
+			} else {
+				soapEndpointRow.style.display = '';
+				soapEndpointDescRow.style.display = '';
+				grpcHostRow.style.display = 'none';
+				grpcPortRow.style.display = 'none';
+			}
+		}
+		
+		// Initialize on page load
+		window.onload = function() {
+			toggleGrpcFields();
+			updateLoanProvider();
+		};
+	</script>
 	<br />
 
 	<h3>
@@ -168,19 +226,6 @@
 		</tr>
 		<tr>
 			<td colspan="3"><hr></td>
-		</tr>
-		<tr>
-			<td align="right" width="30%"><b><fmt:message
-						key="loan.provider" />:</b></td>
-			<td width="20%"><form:select cssClass="input"
-					path="loanProvider">
-					<c:forEach var="provider" items="${loanProviders}">
-						<fmt:message key="${provider}.label" var="label" />
-						<form:option value="${provider}" label="${label}" />
-					</c:forEach>
-				</form:select></td>
-			<td width="50%"><form:errors path="loanProvider"
-					cssClass="error" /></td>
 		</tr>
 		<tr>
 			<td align="right" width="30%"><b><fmt:message

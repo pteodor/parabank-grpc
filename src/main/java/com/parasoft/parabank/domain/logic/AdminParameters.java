@@ -10,6 +10,9 @@ public interface AdminParameters {
     String INITIAL_BALANCE = "initialBalance";
     String MINIMUM_BALANCE = "minimumBalance";
     String LOAN_PROVIDER = "loanProvider";
+    String LOAN_PROVIDER_TYPE = "loanProviderType";
+    String GRPC_HOST = "grpcHost";
+    String GRPC_PORT = "grpcPort";
     String LOAN_PROCESSOR = "loanProcessor";
     String LOAN_PROCESSOR_THRESHOLD = "loanProcessorThreshold";
     String ACCESSMODE = "accessmode";

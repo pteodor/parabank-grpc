@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://parabank.parasoft.com/loanservice"
+           targetNamespace="http://parabank.parasoft.com/loanservice"
+           elementFormDefault="qualified">
+
+    <!-- Loan Request Message -->
+    <xs:element name="LoanRequest" type="tns:LoanRequestType"/>
+    
+    <xs:complexType name="LoanRequestType">
+        <xs:sequence>
+            <xs:element name="request_date" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="customer_id" type="xs:int"/>
+            <xs:element name="available_funds" type="xs:string">
+                <xs:annotation>
+                    <xs:documentation>Decimal value as string to preserve precision</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="loan_amount" type="xs:string">
+                <xs:annotation>
+                    <xs:documentation>Decimal value as string to preserve precision</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="down_payment" type="xs:string">
+                <xs:annotation>
+                    <xs:documentation>Decimal value as string to preserve precision</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Loan Response Message -->
+    <xs:element name="LoanResponse" type="tns:LoanResponseType"/>
+    
+    <xs:complexType name="LoanResponseType">
+        <xs:sequence>
+            <xs:element name="response_date" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="loan_provider_name" type="xs:string"/>
+            <xs:element name="approved" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Optional message, typically used for error messages</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="account_id" type="xs:int" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Account ID assigned when loan is approved</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Service Operation (for WSDL-like tools) -->
+    <xs:element name="RequestLoan">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="request" type="tns:LoanRequestType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="RequestLoanResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="response" type="tns:LoanResponseType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
