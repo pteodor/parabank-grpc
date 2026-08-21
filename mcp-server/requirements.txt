@@ -1,0 +1,30 @@
+# ParaBank Loan Advisor MCP Server — Python dependencies
+#
+# Install all required packages:
+#   pip install -r requirements.txt
+#
+# For LLM-powered advice, also install one of the optional backends below
+# and set the corresponding environment variable before starting the server.
+
+# ── Required ────────────────────────────────────────────────────────────────
+
+# MCP framework (Model Context Protocol)
+mcp[cli]>=2.0.0
+
+# ── Optional LLM backends (for dynamic AI-generated advice) ─────────────────
+# Install the package for your chosen provider, then set the API key env var.
+#
+# GPT-4o-mini via OpenAI API:
+#   pip install openai
+#   set OPENAI_API_KEY=sk-...          (Windows)
+#   export OPENAI_API_KEY=sk-...       (Linux/macOS)
+#
+# Claude via Anthropic API:
+#   pip install anthropic
+#   set ANTHROPIC_API_KEY=sk-ant-...   (Windows)
+#   export ANTHROPIC_API_KEY=sk-ant-... (Linux/macOS)
+#
+# Without either key the server falls back to deterministic template advice.
+#
+# openai>=1.0.0
+# anthropic>=0.30.0

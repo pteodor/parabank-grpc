@@ -13,6 +13,7 @@ public interface AdminParameters {
     String LOAN_PROVIDER_TYPE = "loanProviderType";
     String GRPC_HOST = "grpcHost";
     String GRPC_PORT = "grpcPort";
+    String MCP_ENDPOINT = "mcpEndpoint";
     String LOAN_PROCESSOR = "loanProcessor";
     String LOAN_PROCESSOR_THRESHOLD = "loanProcessorThreshold";
     String ACCESSMODE = "accessmode";

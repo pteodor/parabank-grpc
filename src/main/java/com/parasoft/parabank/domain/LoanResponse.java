@@ -18,13 +18,14 @@ import com.parasoft.parabank.util.Util;
  * Domain object representing a loan application response
  */
 @XmlRootElement(name="loanResponse" , namespace="http://service.parabank.parasoft.com/")
-@XmlType(propOrder={"responseDate", "loanProviderName", "approved", "message", "accountId"})
+@XmlType(propOrder={"responseDate", "loanProviderName", "approved", "message", "accountId", "aiAdvice"})
 public class LoanResponse {
     private Date responseDate;
     private String loanProviderName;
     private boolean approved;
     private String message;
     private Integer accountId;
+    private String aiAdvice;
 
     @XmlJavaTypeAdapter(DateTimeAdapter.class)
     @XmlSchemaType(name = "dateTime")
@@ -70,6 +71,15 @@ public class LoanResponse {
         this.accountId = accountId;
     }
 
+    @XmlElement
+    public String getAiAdvice() {
+        return aiAdvice;
+    }
+
+    public void setAiAdvice(String aiAdvice) {
+        this.aiAdvice = aiAdvice;
+    }
+
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -95,7 +105,8 @@ public class LoanResponse {
             Util.equals(loanProviderName, other.loanProviderName) &&
             approved == other.approved &&
             Util.equals(message, other.message) &&
-            Util.equals(accountId, other.accountId);
+            Util.equals(accountId, other.accountId) &&
+            Util.equals(aiAdvice, other.aiAdvice);
     }
 
     @Override

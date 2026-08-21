@@ -15,6 +15,12 @@
     <td align="right"><b><fmt:message key="loan.status"/>:</b></td>
     <td id="loanStatus"><fmt:message key="${loanResponse.approved ? 'loan.approved' : 'loan.denied'}"/></td>
   </tr>
+  <c:if test="${loanResponse.loanProviderName == 'MCP AI Loan Advisor'}">
+  <tr>
+    <td align="right" style="vertical-align: top;"><b><fmt:message key="loan.ai.advice"/>:</b></td>
+    <td id="aiAdvice" style="font-style: italic; color: #336699;">${empty loanResponse.aiAdvice ? 'AI advice temporarily unavailable. Please contact your loan officer.' : loanResponse.aiAdvice}</td>
+  </tr>
+  </c:if>
 </table>
 
 <br/>

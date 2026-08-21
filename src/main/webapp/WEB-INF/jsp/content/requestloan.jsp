@@ -55,6 +55,10 @@
                 <td align="right"><b><fmt:message key="loan.status"/>:</b></td>
                 <td id="loanStatus"></td>
             </tr>
+            <tr id="aiAdviceRow" style="display:none">
+                <td align="right" style="vertical-align: top;"><b><fmt:message key="loan.ai.advice"/>:</b></td>
+                <td id="aiAdvice" style="font-style: italic; color: #336699;"></td>
+            </tr>
         </table>
         <br/>
         <div id="loanRequestDenied" style="display:none">
@@ -112,6 +116,11 @@
 					$("#loanProviderName").html(response.loanProviderName);
 					$("#responseDate").html(format(new Date(response.responseDate)));
 					$("#loanStatus").html(response.approved ? '<fmt:message key="loan.approved"/>' : '<fmt:message key="loan.denied"/>');
+					if (response.loanProviderName === 'MCP AI Loan Advisor') {
+						var advice = response.aiAdvice || 'AI advice temporarily unavailable. Please contact your loan officer.';
+						$("#aiAdvice").html(advice);
+						$("#aiAdviceRow").show();
+					}
 					if (response.approved)  {
 						$("#loanRequestApproved").show();
 					} else {

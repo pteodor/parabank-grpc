@@ -20,6 +20,7 @@ public class AdminForm {
     private String loanProviderType;
     private String grpcHost;
     private String grpcPort;
+    private String mcpEndpoint;
     private String loanProcessor;
     private Integer loanProcessorThreshold;
     private String accessMode;
@@ -62,6 +63,10 @@ public class AdminForm {
         return grpcPort;
     }
 
+    public String getMcpEndpoint() {
+        return mcpEndpoint;
+    }
+
     public BigDecimal getMinimumBalance() {
         return minimumBalance;
     }
@@ -78,6 +83,7 @@ public class AdminForm {
             put(AdminParameters.LOAN_PROVIDER_TYPE, loanProviderType != null ? loanProviderType : "ws");
             put(AdminParameters.GRPC_HOST, grpcHost != null ? grpcHost : "localhost");
             put(AdminParameters.GRPC_PORT, grpcPort != null ? grpcPort : "50051");
+            put(AdminParameters.MCP_ENDPOINT, mcpEndpoint != null ? mcpEndpoint : "http://localhost:8090");
             put(AdminParameters.LOAN_PROCESSOR, loanProcessor);
             put(AdminParameters.LOAN_PROCESSOR_THRESHOLD, loanProcessorThreshold.toString());
         }};
@@ -127,6 +133,10 @@ public class AdminForm {
         this.grpcPort = grpcPort;
     }
 
+    public void setMcpEndpoint(final String mcpEndpoint) {
+        this.mcpEndpoint = mcpEndpoint;
+    }
+
     public void setMinimumBalance(final BigDecimal minimumBalance) {
         this.minimumBalance = minimumBalance;
     }
@@ -145,8 +155,8 @@ public class AdminForm {
         if (loanProviderType == null || loanProviderType.isEmpty()) {
             loanProviderType = "ws"; // Default to SOAP
         }
-        // Sync loanProvider with loanProviderType if not explicitly set or if it's ws/grpc
-        if (loanProvider == null || loanProvider.isEmpty() || "ws".equals(loanProvider) || "grpc".equals(loanProvider)) {
+        // Sync loanProvider with loanProviderType if not explicitly set or if it's ws/grpc/mcp
+        if (loanProvider == null || loanProvider.isEmpty() || "ws".equals(loanProvider) || "grpc".equals(loanProvider) || "mcp".equals(loanProvider)) {
             loanProvider = loanProviderType;
         }
         grpcHost = parameters.get(AdminParameters.GRPC_HOST);
@@ -156,6 +166,10 @@ public class AdminForm {
         grpcPort = parameters.get(AdminParameters.GRPC_PORT);
         if (grpcPort == null || grpcPort.isEmpty()) {
             grpcPort = "50051";
+        }
+        mcpEndpoint = parameters.get(AdminParameters.MCP_ENDPOINT);
+        if (mcpEndpoint == null || mcpEndpoint.isEmpty()) {
+            mcpEndpoint = "http://localhost:8090";
         }
         loanProcessor = parameters.get(AdminParameters.LOAN_PROCESSOR);
         varString=parameters.get(AdminParameters.LOAN_PROCESSOR_THRESHOLD);

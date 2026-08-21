@@ -142,8 +142,9 @@
 		<tr>
 			<td align="right" width="30%"><b><fmt:message key="loan.provider.type" />:</b></td>
 			<td width="70%">
-				<form:radiobutton cssClass="input" path="loanProviderType" value="ws" onclick="toggleGrpcFields(); updateLoanProvider();" /> SOAP &nbsp;&nbsp;
-				<form:radiobutton cssClass="input" path="loanProviderType" value="grpc" onclick="toggleGrpcFields(); updateLoanProvider();" /> gRPC
+				<form:radiobutton cssClass="input" path="loanProviderType" value="ws" onclick="toggleProviderFields(); updateLoanProvider();" /> SOAP &nbsp;&nbsp;
+				<form:radiobutton cssClass="input" path="loanProviderType" value="grpc" onclick="toggleProviderFields(); updateLoanProvider();" /> gRPC &nbsp;&nbsp;
+				<form:radiobutton cssClass="input" path="loanProviderType" value="mcp" onclick="toggleProviderFields(); updateLoanProvider();" /> <fmt:message key="mcp.label" />
 			</td>
 		</tr>
 		<tr id="soapEndpointRow">
@@ -168,6 +169,12 @@
 			<td width="70%"><form:input cssClass="inputLarge"
 					path="grpcPort" /></td>
 		</tr>
+		<tr id="mcpEndpointRow" style="display: none;">
+			<td align="right" width="30%"><b><fmt:message
+						key="mcp.endpoint" />:</b></td>
+			<td width="70%"><form:input cssClass="inputLarge"
+					path="mcpEndpoint" /></td>
+		</tr>
 	</table>
 	
 	<script type="text/javascript">
@@ -176,29 +183,24 @@
 			document.getElementById('loanProviderField').value = loanProviderType;
 		}
 		
-		function toggleGrpcFields() {
+		function toggleProviderFields() {
 			var loanProviderType = document.querySelector('input[name="loanProviderType"]:checked').value;
 			var soapEndpointRow = document.getElementById('soapEndpointRow');
 			var soapEndpointDescRow = document.getElementById('soapEndpointDescRow');
 			var grpcHostRow = document.getElementById('grpcHostRow');
 			var grpcPortRow = document.getElementById('grpcPortRow');
+			var mcpEndpointRow = document.getElementById('mcpEndpointRow');
 			
-			if (loanProviderType === 'grpc') {
-				soapEndpointRow.style.display = 'none';
-				soapEndpointDescRow.style.display = 'none';
-				grpcHostRow.style.display = '';
-				grpcPortRow.style.display = '';
-			} else {
-				soapEndpointRow.style.display = '';
-				soapEndpointDescRow.style.display = '';
-				grpcHostRow.style.display = 'none';
-				grpcPortRow.style.display = 'none';
-			}
+			soapEndpointRow.style.display = (loanProviderType === 'ws') ? '' : 'none';
+			soapEndpointDescRow.style.display = (loanProviderType === 'ws') ? '' : 'none';
+			grpcHostRow.style.display = (loanProviderType === 'grpc') ? '' : 'none';
+			grpcPortRow.style.display = (loanProviderType === 'grpc') ? '' : 'none';
+			mcpEndpointRow.style.display = (loanProviderType === 'mcp') ? '' : 'none';
 		}
 		
 		// Initialize on page load
 		window.onload = function() {
-			toggleGrpcFields();
+			toggleProviderFields();
 			updateLoanProvider();
 		};
 	</script>

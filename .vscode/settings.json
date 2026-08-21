@@ -1,4 +1,11 @@
 {
     "java.compile.nullAnalysis.mode": "automatic",
-    "java.configuration.updateBuildConfiguration": "interactive"
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.project.outputPath": "target/ide-classes",
+    "java.project.sourcePaths": [
+        "src/main/java",
+        "src/test/java",
+        "target/generated-sources/protobuf/java",
+        "target/generated-sources/protobuf/grpc-java"
+    ]
 }

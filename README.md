@@ -8,6 +8,81 @@ NOTE: if using the coverage agent when running the functional/manual tests (see 
 
 * ParaBank uses a built-in HyperSQL database. You must shut down all running instances of **ParaBank** and *HyperSQL* for the build to succeed. Otherwise several tests may fail, since there are a number of ports that are shared between the test instances and the real thing. See [changing default ports](#changing-default-ports).
 
+# MCP AI Loan Advisor
+
+The ParaBank application can delegate loan decisions to an AI via the **Model Context Protocol (MCP)**.  
+This adds an **AI Advice** field to the loan confirmation page explaining the decision and offering actionable financial recommendations.
+
+## Prerequisites
+
+### Java / Tomcat
+- **Java 17** (Oracle JDK or Zulu OpenJDK recommended)
+- **Apache Tomcat 10.1**
+- **BouncyCastle JARs** must be in Tomcat's `lib/` directory (not inside the WAR):
+  - `bcprov-jdk18on-1.84.jar`
+  - `bcpkix-jdk18on-1.84.jar`
+
+### Python (MCP server)
+- **Python 3.10+**
+- **`mcp` package** (required):
+  ```
+  pip install "mcp[cli]>=2.0.0"
+  ```
+- **LLM backend package** (optional — for dynamic AI-generated advice, pick one):
+  ```
+  pip install openai       # uses GPT-4o-mini; requires OPENAI_API_KEY
+  pip install anthropic    # uses Claude;      requires ANTHROPIC_API_KEY
+  ```
+  Without either package the server falls back to deterministic template-based advice.
+
+A `requirements.txt` is provided in `mcp-server/` for convenience:
+```
+pip install -r mcp-server/requirements.txt
+```
+
+## Steps
+
+1. **Install Python dependencies** (see Prerequisites above).
+
+2. **Set LLM API key** *(optional — skip to use template advice)*:
+   ```bat
+   :: Windows
+   set OPENAI_API_KEY=sk-...          :: GPT-4o-mini
+   set ANTHROPIC_API_KEY=sk-ant-...   :: Claude (alternative)
+   ```
+   ```bash
+   # Linux/macOS
+   export OPENAI_API_KEY=sk-...
+   export ANTHROPIC_API_KEY=sk-ant-...
+   ```
+
+3. **Start the MCP server** (must be running before Tomcat processes a loan request):
+   ```
+   python mcp-server/loan_advisor.py
+   ```
+   The server listens on `http://0.0.0.0:8090/mcp` by default.  
+   The startup banner shows which backend is active:
+   ```
+   LLM backend:  openai        ← real AI advice
+   LLM backend:  none          ← template advice (no API key set)
+   ```
+
+4. **Build the app** (skip tests and Cargo plugin to avoid a second embedded Tomcat):
+   ```
+   mvn install -DskipTests -Dcargo.maven.skip=true
+   ```
+
+5. **Deploy** `target/parabank.war` to Tomcat and start Tomcat.
+
+6. **Configure** in the Admin view (`http://localhost:18080/parabank/admin.htm`):
+   - Set **LoanProcessor Service Provider Type** to **MCP (AI Advisor)**.
+   - Optionally adjust the **MCP Server Endpoint** (default: `http://localhost:8090`).
+   - Click **Submit**.
+
+7. **Request a loan** — the *Loan Request Processed* confirmation page will show an **AI Advice** field with personalized financial guidance.
+
+---
+
 # gRPC / protobuf
 
 In order to use gRPC for Loan Service:
